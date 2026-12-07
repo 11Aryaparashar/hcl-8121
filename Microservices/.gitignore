@@ -1,0 +1,9 @@
+# Build & dependency artifacts
+target/
+node_modules/
+dist/
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db
