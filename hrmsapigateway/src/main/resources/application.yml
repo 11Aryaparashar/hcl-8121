@@ -1,0 +1,36 @@
+
+server:
+  port: 8085
+
+spring:
+  application:
+    name: hrmsapigateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            # HRMS Database Route
+            - id: hrms-database
+              uri: lb://HRMSDATABASE
+              predicates:
+                - Path=/hrms/**
+              filters:
+                - StripPrefix=1
+
+            # Payroll Service Route
+            - id: payroll-service
+              uri: lb://PAYROLL-SERVICE
+              predicates:
+                - Path=/payroll/**
+              filters:
+                - StripPrefix=1
+
+# Eureka Configuration
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
